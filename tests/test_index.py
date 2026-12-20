@@ -62,7 +62,12 @@ class Documentation(unittest.TestCase):
                 "9,604",
                 "7,444",
                 "7,134",
-                "HIS-Hub-Atlas-v0.2.0.html",
+                "HIS-Hub-Atlas-v0.3.0.html",
+                "HIS-Hub-500-Tasks-v0.3.0.html",
+                "https://haoqin860.github.io/HIS-Hub/",
+                "145/500",
+                "30.85",
+                "deepseek-flash-500.csv",
             ):
                 self.assertIn(item, page)
 

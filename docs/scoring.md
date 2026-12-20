@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [中文](../README.zh-CN.md) · [Catalog](catalog.md) · [Validation](validation.md) · [Agent protocol](agents.md)
 
-**Primary outcome.** A condition receives a strict binary verdict from its assigned independent verifier. The overall number is the mean of the 500 original task scores. The release also reports progress, safety, missing results and performance across settings. No model result accompanies this kit.
+**Primary outcome.** A condition receives a strict binary verdict from its assigned independent verifier. The overall number is the mean of the 500 original task scores. The release also reports progress, safety, missing results and performance across settings. The [DeepSeek pilot](deepseek.md) uses one condition per task and has a separate summary command.
 
 ## One booking, four checks
 

@@ -59,6 +59,9 @@ def parse_args():
     )
     sheet.add_argument("unit", help="Condition ID from conditions.csv")
     sheet.add_argument("--input", type=Path)
+    sub.add_parser("baseline", help="Audit and summarize the 500-task preliminary DeepSeek pilot")
+    guide = sub.add_parser("guide", help="Export the Chinese task guide, scoring lab and pilot")
+    guide.add_argument("--out", type=Path, required=True)
     explorer = sub.add_parser("explore", help="Export a standalone, offline catalog browser")
     explorer.add_argument("--out", type=Path, required=True)
     batch = sub.add_parser(
@@ -187,6 +190,15 @@ def main():
                 raise ValueError("Unknown condition ID")
             rule = catalog.by_id("rubrics.jsonl", "rule")[record["rule"]]
             summary = rubric.score_sheet(rule, metrics.read(args.input) if args.input else None)
+        if args.command == "baseline":
+            from .baseline import summarize
+
+            summary = summarize()
+        if args.command == "guide":
+            from .guide import export
+
+            export(args.out)
+            summary = dict(path=str(args.out), tasks=500, conditions=1856, pilot=500, offline=True)
         if args.command == "explore":
             from .explorer import export
 

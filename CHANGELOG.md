@@ -1,5 +1,12 @@
 # HIS-Hub releases
 
+## [v0.3.0](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0) · Task guide and DeepSeek pilot
+
+- Added an [interactive Chinese guide](https://haoqin860.github.io/HIS-Hub/) with 500 individual introductions, all 1,856 assigned conditions, a 54-hospital matrix, six worked scoring examples, filters, CSV export and print views. Run `python -m hishub guide --out tasks.html` to build it offline.
+- Published the [preliminary DeepSeek Flash report](docs/deepseek.md) and a [500-row ledger](hishub/resources/deepseek-flash-500.csv). One GUI trial per task yielded 145/500 passes and 30.85/100 mean progress. The full 1,856-condition protocol remains a separate evaluation.
+- Added `python -m hishub baseline` to check the selected conditions and scoring fields, reproduce the draw for the final 400 tasks and calculate grouped outcomes and uncertainty. The [Chinese report](docs/deepseek.zh-CN.md) lists handling exceptions.
+- Preserved the existing task IDs, titles, assignments, checksums, rules, full-schedule scorer, offline bilingual Atlas and practice harness. No operator-side state or live verification service is required to inspect the published pilot.
+
 ## [v0.2.0](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.2.0) · HIS-Hub 500
 
 Released 2026-12-18.

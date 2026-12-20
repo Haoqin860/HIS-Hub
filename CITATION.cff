@@ -4,10 +4,10 @@ title: "HIS-Hub: A GUI Benchmark for Agents Operating Hospital Information Syste
 type: software
 authors:
   - name: "HIS-Hub contributors"
-version: "0.2.0"
-date-released: "2026-12-18"
+version: "0.3.0"
+date-released: "2026-12-21"
 repository-code: "https://github.com/Haoqin860/HIS-Hub"
-url: "https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.2.0"
+url: "https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0"
 keywords:
   - hospital information systems
   - GUI agents

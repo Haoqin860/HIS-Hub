@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>HIS-Hub · 500 道操作任务图册</title>
+<style><!--STYLE--></style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="HIS-Hub 首页">
+      <svg viewBox="0 0 36 36" width="34" height="34" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#087c71"/>
+        <path d="M8 8h6v7h8V8h6v20h-6v-7h-8v7H8z" fill="white"/>
+        <path d="M18 5v9m0 8v9" stroke="#8defc9" stroke-width="3.2"/>
+      </svg>HIS-Hub
+    </a>
+    <nav aria-label="主导航">
+      <a href="#home">题库总览</a>
+      <a href="#tasks">逐题浏览</a>
+      <a href="#scoring">评分示例</a>
+      <a href="#results">初测结果</a>
+    </nav>
+    <div class="bar-tools">
+      <span id="edition" class="mono"></span>
+      <button class="iconButton" id="theme" aria-label="切换明暗主题" title="切换明暗主题"></button>
+      <button class="iconButton" data-action="print" aria-label="打印本页" title="打印本页"></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main" tabindex="-1">
+  <noscript>这份单文件图册使用内嵌脚本。请下载后用浏览器打开，启用 JavaScript 即可离线查阅。</noscript>
+  <section id="home" class="view" aria-label="题库总览">
+    <div class="hero">
+      <div class="lead">
+        <div class="eyebrow"><i></i> HIS-HUB &nbsp; / &nbsp; TASK ATLAS</div>
+        <h1>HIS 操作任务图册</h1>
+        <p>走进 9 套 HIS 部署下的 54 家虚拟医院。从门诊挂号到病案归档，逐题查看业务目标、操作界面和评分依据。</p>
+        <div class="actions">
+          <a class="btn primary" href="#tasks">浏览 500 道题 <span data-icon="right"></span></a>
+          <a class="btn" href="#scoring"><span data-icon="tune"></span>试算一题</a>
+        </div>
+      </div>
+      <div class="art"><!--CAMPUS--></div>
+    </div>
+    <div class="metrics" id="counters"></div>
+    <div class="summaryGrid">
+      <section class="card cats">
+        <div class="head"><div><h2>任务分布</h2><p>选择业务分类，进入对应题单。</p></div><a href="#tasks" class="link">全部任务 <span data-icon="right"></span></a></div>
+        <div id="categories"></div>
+      </section>
+      <aside class="card highlight" aria-label="初测摘要" id="snapshot"></aside>
+    </div>
+    <section class="card coverage">
+      <div class="head"><div><h2>54 家虚拟医院</h2><p>每个格子代表一家医院。数字为安排的评测条件数，点选可查看适用任务。</p></div>
+        <div class="toggle" id="matrixTabs" aria-label="医院矩阵统计方式">
+          <button data-matrix="conditions" aria-pressed="true">条件数</button>
+          <button data-matrix="goals" aria-pressed="false">题数</button>
+          <button data-matrix="runs" aria-pressed="false">本轮初测</button>
+        </div>
+      </div>
+      <div id="matrix"></div>
+      <p class="note">9 套部署使用 8 款产品，其中 OpenHIS 有两套独立配置。每个部署配有 6 类医院。同一题在同一医院可能有多个入口或评分版本，共覆盖 1,688 个任务与医院组合。</p>
+    </section>
+    <div id="allocation" class="summaryGrid equal"></div>
+    <div class="hint"><span data-icon="info"></span><div><b>使用说明</b>　图册保留原题编号与中文标题，导读依据公开目录和评分要求撰写。虚拟病例、实际题面中的绑定值和后台答案留在受控环境。本图册用于研究医院软件操作。</div></div>
+  </section>
+  <section id="tasks" class="view" hidden aria-label="逐题浏览">
+    <div class="pageHead">
+      <div><div class="eyebrow"><i></i> TASK LIBRARY</div><h1>逐题浏览</h1></div>
+      <div class="actions">
+        <button class="btn small" data-action="book"><span data-icon="book"></span>打印题单</button>
+        <button class="btn small" data-action="export"><span data-icon="download"></span>导出 CSV</button>
+      </div>
+    </div>
+    <div class="card filters">
+      <div class="filterRow">
+        <label class="search"><span data-icon="search"></span><input type="search" id="query" autocomplete="off" placeholder="搜索题名、岗位、ID 或初测序号 #86" aria-label="搜索题库"></label>
+        <select id="category" aria-label="按业务分类筛选"></select>
+        <select id="workflow" aria-label="按工作流筛选"></select>
+        <button class="btn small" id="more" aria-expanded="false" aria-controls="extra"><span data-icon="tune"></span>筛选<span id="filterCount"></span></button>
+      </div>
+      <div id="extra" hidden>
+        <select id="difficulty" aria-label="按难度筛选"></select>
+        <select id="surface" aria-label="按界面筛选"></select>
+        <select id="deployment" aria-label="按 HIS 部署筛选"></select>
+        <select id="site" aria-label="按虚拟医院筛选"></select>
+        <select id="outcome" aria-label="按初测结果筛选"></select>
+        <select id="scope" aria-label="按覆盖范围筛选"></select>
+        <select id="kind" aria-label="按任务操作筛选"></select>
+        <select id="mode" aria-label="按岗位阶段筛选"></select>
+        <label class="modeCheck"><input type="checkbox" id="sampled">仅匹配 DeepSeek 实测条件</label>
+      </div>
+      <div class="active" id="chips"></div>
+    </div>
+    <div class="browse">
+      <aside class="card listing">
+        <div class="listHead"><strong id="found" aria-live="polite"></strong>
+          <select aria-label="题目排序" id="sort"><option value="">按题册顺序</option><option value="pilot">按初测序号</option><option value="score">按进度降序</option><option value="many">按覆盖医院数</option></select>
+        </div>
+        <div id="list" aria-label="符合条件的题单"></div>
+      </aside>
+      <article class="card detail" id="detail" aria-label="任务详情" tabindex="-1"></article>
+    </div>
+  </section>
+  <section id="scoring" class="view" hidden aria-label="评分示例"></section>
+  <section id="results" class="view" hidden aria-label="DeepSeek 初测结果"></section>
+  <footer><b>HIS-Hub</b><span id="footer"></span><a href="#home">返回总览 <span data-icon="up"></span></a></footer>
+</main>
+<div id="printout" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script id="study" type="application/json"><!--DATA--></script>
+<script><!--LOGIC--></script>
+</body>
+</html>

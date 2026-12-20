@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [中文](../README.zh-CN.md) · [Task allocation](catalog.md) · [Scoring](scoring.md)
 
-The [public study record](../hishub/data/release.json) summarizes reference evidence for the frozen 500-task allocation. No model or human performance measurement is included.
+The [public study record](../hishub/data/release.json) summarizes reference evidence for the frozen 500-task allocation. The controls below test the benchmark itself. Model outcomes appear in the separate [DeepSeek pilot](deepseek.md).
 
 ## What was tested
 

@@ -8,6 +8,8 @@ The [masthead](his-hub.webp) is an original illustration made with the built-in 
 
 The [English](atlas-en.webp) and [Chinese](atlas-zh.webp) Atlas images show the actual offline catalog with the public scheduling example selected. Both were captured with networking disabled. The hospital maps ([EN](hospitals-en.svg) · [中文](hospitals-zh.svg)) are generated directly from the published condition and hospital tables by [the index generator](../../tools/render_catalog.py).
 
+The [new guide preview](task-guide-zh.jpg) is a browser capture of the [public HTML](https://haoqin860.github.io/HIS-Hub/) with networking disabled. Its [hospital illustration](../../hishub/resources/campus.svg) is an original vector drawing of a fictional campus.
+
 <details>
 <summary>Exact masthead prompt / 主视觉生成提示词</summary>
 

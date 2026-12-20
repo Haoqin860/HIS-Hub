@@ -4,9 +4,9 @@
 
 **面向医院信息系统操作的 GUI 智能体评测基准**
 
-[English](README.md)　·　**简体中文**　·　[下载离线题库](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)　·　[500 道题](docs/tasks.md)　·　[评分协议](docs/scoring.md)　·　[接入模型](docs/agents.md)
+[English](README.md)　·　**简体中文**　·　[在线图册](https://haoqin860.github.io/HIS-Hub/)　·　[初测报告](docs/deepseek.zh-CN.md)　·　[500 道题](docs/tasks.md)　·　[评分协议](docs/scoring.md)　·　[接入模型](docs/agents.md)
 
-[![公开工具测试](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml) [![版本 v0.2.0](https://img.shields.io/badge/HIS--Hub-v0.2.0-06796e)](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.2.0) [![Python 3.11 及以上](https://img.shields.io/badge/Python-3.11%2B-184660)](pyproject.toml)
+[![公开工具测试](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml) [![版本 v0.3.0](https://img.shields.io/badge/HIS--Hub-v0.3.0-06796e)](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0) [![Python 3.11 及以上](https://img.shields.io/badge/Python-3.11%2B-184660)](pyproject.toml)
 
 </div>
 
@@ -19,7 +19,25 @@
 
 **9 套部署来自 8 种 HIS 产品**，其中 OpenHIS 有两套独立配置。每套部署包含 6 类医院，共 **54 家虚拟医院**。500 道原题全部纳入评测，每个模型完整跑一遍，共 **1,856 个评测条件**。
 
-> **[下载中英双语离线题库](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)**，用浏览器打开 HTML 文件即可。支持中英文搜索、医院筛选和交互式评分模拟，无需联网或安装 Python。
+> **[在线打开 500 题图册](https://haoqin860.github.io/HIS-Hub/)** · [下载单文件 HTML](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-500-Tasks-v0.3.0.html) · [下载中英双语离线题库](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-Atlas-v0.3.0.html)
+>
+> 每题都有业务导读、适用医院、实际操作入口、评分细则与本轮结果。可以先[试算六道真实案例](https://haoqin860.github.io/HIS-Hub/#scoring)，或打开[第 1 次初测的账单核对题](https://haoqin860.github.io/HIS-Hub/#tasks/UT-07E3F327D6AD/635)。两份 HTML 均可用浏览器离线打开。
+
+## DeepSeek Flash 初测
+
+**严格通过 145/500（29.0%），平均进度 30.85/100。** 本轮每道原题各选一个条件，500 题等权。完整评测计划中还有 1,356 个条件未参与本次初测。固定本轮医院和变体后，按题重采样得到的 95% 区间为 25.2%–32.8%。
+
+| 操作界面 | 通过 / 题数 | 严格通过率 | 平均进度 |
+| --- | ---: | ---: | ---: |
+| HIS 原生界面 | 45 / 161 | 27.95% | 30.90 |
+| 连接原生后端的岗位工作台 | 94 / 277 | 33.94% | 35.56 |
+| 医院扩展 | 6 / 62 | 9.68% | 9.68 |
+
+305 题因无效动作中止，15 题超时，5 题耗尽步数，均计入失败。另按安全状态统计，9 题触发否决，35 道桌面失败题缺少安全明细。[初测报告](docs/deepseek.zh-CN.md)说明了各类失败的重叠、输出上限的影响和具体复核方法。
+
+[查看交互结果](https://haoqin860.github.io/HIS-Hub/#results) · [下载 500 行成绩 CSV](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/deepseek-flash-500.csv) · [查看复算代码](hishub/baseline.py) · [下载全部发布资料](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0)
+
+[![500 题图册首页，展示任务分类和 DeepSeek 初测结果](docs/assets/task-guide-zh.jpg)](https://haoqin860.github.io/HIS-Hub/)
 
 ## 500 道题考什么
 
@@ -41,7 +59,7 @@
 | [L · 院务运营、统计与主数据](docs/tasks.md#cat-l) | 55 | 7 |
 | **合计** | **500** | **73** |
 
-[![HIS-Hub 离线题库，左侧列出 12 类业务，中间是门诊预约任务，右侧演示时段错误时的 45 分判定](docs/assets/atlas-zh.webp)](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)
+[![HIS-Hub 离线题库，左侧列出 12 类业务，中间是门诊预约任务，右侧演示时段错误时的 45 分判定](docs/assets/atlas-zh.webp)](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-Atlas-v0.3.0.html)
 
 **如果日期改对了，时段却错了呢？** 预约改期示例初始得分为 45/100。点「全部满足」，再取消勾选「受保护的业务记录保持不变」。即使内容项拿满 100 分，触发安全否决后得分也会归零。英文题名方便检索，正式评测保留中文原题。
 
@@ -78,7 +96,11 @@ source .venv/bin/activate
 python -m hishub check
 python -m hishub example
 python -m hishub explore --out atlas.html
+python -m hishub guide --out tasks.html
+python -m hishub baseline > pilot.json
 ```
+
+下方是独立的合成评分示例。上方的 `baseline` 命令复算实测成绩。
 
 示例选取 OpenClinic GA 社区医院的[调整原门诊预约时间](docs/tasks.md#cat-a)（UT-5E87757DC5AF）。找对原预约得 20 分，日期正确得 25 分，时段和日历复核未通过。最终**部分分为 45/100，严格得分为 0**。
 
@@ -125,8 +147,8 @@ python -m hishub demo --case contact --out runs/first
 
 ## 发布范围
 
-**公开版 v0.2.0** 包括双语题库、分配清单、评分规则、统计与配对比较代码、离线浏览器和练习环境。保留的[旧版原生操作适配器](docs/native.md)可在已单独部署的授权环境中运行 20 个用例。
+**公开版 v0.3.0** 包括 500 道逐题导读、DeepSeek 初测报告与复算程序、双语题库、分配清单、评分规则、统计与配对比较代码、离线浏览器和练习环境。保留的[旧版原生操作适配器](docs/native.md)可在已单独部署的授权环境中运行 20 个用例。
 
-**正式评测**在受控的虚拟医院环境中执行。模型只能看到当前角色、任务说明、截图和交互历史，通过鼠标键盘操作。后台接口供可信程序初始化和核验。医院快照、凭据、参考答案和私有运行记录均不随公开包发布。本版尚无正式模型榜单。
+**正式评测**在受控的虚拟医院环境中执行。模型只能看到当前角色、任务说明、截图和交互历史，通过鼠标键盘操作。后台接口供可信程序初始化和核验。医院快照、凭据、参考答案和私有运行记录均不随公开包发布。本次云端初测单独报告，正式的全条件模型榜单尚未发布。
 
 [版本记录](CHANGELOG.md) · [参与贡献](CONTRIBUTING.md) · [引用信息](CITATION.cff) · [来源与许可](NOTICE.md) · [主视觉说明](docs/assets/artwork.md)

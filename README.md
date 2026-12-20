@@ -4,9 +4,9 @@
 
 **A GUI benchmark for agents operating hospital information systems**
 
-**English**　·　[简体中文](README.zh-CN.md)　·　[Offline Atlas](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)　·　[500 tasks](docs/tasks.md)　·　[Scoring](docs/scoring.md)　·　[Agent guide](docs/agents.md)
+**English**　·　[简体中文](README.zh-CN.md)　·　[Task guide](https://haoqin860.github.io/HIS-Hub/)　·　[DeepSeek pilot](docs/deepseek.md)　·　[500 tasks](docs/tasks.md)　·　[Scoring](docs/scoring.md)　·　[Agent guide](docs/agents.md)
 
-[![Public kit checks](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml) [![Release v0.2.0](https://img.shields.io/badge/HIS--Hub-v0.2.0-06796e)](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.2.0) [![Python 3.11 or newer](https://img.shields.io/badge/Python-3.11%2B-184660)](pyproject.toml)
+[![Public kit checks](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/Haoqin860/HIS-Hub/actions/workflows/check.yml) [![Release v0.3.0](https://img.shields.io/badge/HIS--Hub-v0.3.0-06796e)](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0) [![Python 3.11 or newer](https://img.shields.io/badge/Python-3.11%2B-184660)](pyproject.toml)
 
 </div>
 
@@ -19,7 +19,25 @@
 
 **9 deployments cover 8 HIS products** because OpenHIS runs in two configurations. Each deployment has six profiles for a total of **54 virtual hospitals**. All **500 original tasks** are scheduled across **1,856 evaluation conditions** per model.
 
-> **[Download the bilingual Task Atlas](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)** and open the HTML file in a browser. Search in English or Chinese, filter hospitals and try a scoring rule. It works offline without installing Python.
+> **[Open the interactive 500-task guide](https://haoqin860.github.io/HIS-Hub/)** · [Download one HTML file](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-500-Tasks-v0.3.0.html) · [Bilingual offline Atlas](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-Atlas-v0.3.0.html)
+>
+> The new Chinese guide pairs all 500 original tasks with their assigned hospitals, checkpoint rules and recorded pilot outcomes. Try [six worked examples](https://haoqin860.github.io/HIS-Hub/#scoring) or [inspect the 54 hospitals](https://haoqin860.github.io/HIS-Hub/#home). Both downloads open offline in a browser.
+
+## DeepSeek Flash · preliminary GUI results
+
+**145/500 strict passes (29.0%)** and **30.85/100 mean progress**. The pilot used one assigned condition per original task, each weighted equally. This leaves 1,356 conditions outside the pilot. The 95% task bootstrap interval is 25.2–32.8%, conditional on this selection.
+
+| Interface | Passed / tasks | Strict | Progress |
+| --- | ---: | ---: | ---: |
+| Original HIS GUI | 45 / 161 | 27.95% | 30.90 |
+| Role workbench on native services | 94 / 277 | 33.94% | 35.56 |
+| Hospital extension | 6 / 62 | 9.68% | 9.68 |
+
+The model returned an invalid action in 305 trials. Another 15 timed out and five exhausted the step budget. All 325 count as failures. Safety checks vetoed nine trials and were unavailable in 35 desktop failures. The [pilot report](docs/deepseek.md) explains overlaps, the output limit and how the run was audited.
+
+[Explore results](https://haoqin860.github.io/HIS-Hub/#results) · [Download the 500-row CSV](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/deepseek-flash-500.csv) · [Check the arithmetic](hishub/baseline.py) · [Release assets](https://github.com/Haoqin860/HIS-Hub/releases/tag/v0.3.0)
+
+[![The 500-task guide, category counts and preliminary DeepSeek GUI results](docs/assets/task-guide-zh.jpg)](https://haoqin860.github.io/HIS-Hub/)
 
 ## What the 500 tasks cover
 
@@ -41,7 +59,7 @@ The bank combines **458 workflow objectives** and **42 scenarios**. Select a cat
 | [L · Operations, reporting & master data](docs/tasks.md#cat-l) | 55 | 7 |
 | **Total** | **500** | **73** |
 
-[![HIS-Hub Task Atlas showing all 12 categories, an appointment task and its 45-point rubric preview](docs/assets/atlas-en.webp)](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.2.0/HIS-Hub-Atlas-v0.2.0.html)
+[![HIS-Hub Task Atlas showing all 12 categories, an appointment task and its 45-point rubric preview](docs/assets/atlas-en.webp)](https://github.com/Haoqin860/HIS-Hub/releases/download/v0.3.0/HIS-Hub-Atlas-v0.3.0.html)
 
 **Right day, wrong time. How much credit should the agent get?** The scheduling example starts at 45/100. Select **All pass**, then clear the check protecting other records. A safety violation overrides all 100 content points. English titles help with navigation. The benchmark preserves the original Chinese tasks.
 
@@ -78,7 +96,11 @@ source .venv/bin/activate
 python -m hishub check
 python -m hishub example
 python -m hishub explore --out atlas.html
+python -m hishub guide --out tasks.html
+python -m hishub baseline > pilot.json
 ```
+
+The `baseline` command recomputes the published pilot. The following appointment example uses synthetic observations.
 
 The example is [task UT-5E87757DC5AF](docs/tasks.md#cat-a) at the OpenClinic GA community hospital. The correct booking earns 20 points and the correct date earns 25. The time and calendar checks fail, leaving **45/100 points and a strict score of 0**.
 
@@ -125,8 +147,8 @@ These are backend and scoring controls. They establish neither universal GUI rea
 
 ## Release scope
 
-**Public v0.2.0** includes the bilingual index, assignments, rubrics, scoring and comparison code, offline Atlas and practice harness. The [legacy native bridge](docs/native.md) supports 20 selectors on a separately provisioned installation.
+**Public v0.3.0** includes the 500-task guide, DeepSeek pilot ledger and audit command, bilingual index, assignments, rubrics, scoring and comparison code, offline Atlas and practice harness. The [legacy native bridge](docs/native.md) supports 20 selectors on a separately provisioned installation.
 
-**Formal evaluation** uses the controlled hospital installations and private state verifiers. During a run the model receives only the role, instruction, screenshot and interaction context. Backend APIs serve setup and verification. The public package excludes hospital snapshots, credentials, reference answers and private traces. No model leaderboard is published in this release.
+**Formal evaluation** uses the controlled hospital installations and private state verifiers. During a run the model receives only the role, instruction, screenshot and interaction context. Backend APIs serve setup and verification. The public package excludes hospital snapshots, credentials, reference answers and private traces. This release reports the cloud pilot separately. A full-schedule leaderboard is pending.
 
 [Release notes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Citation](CITATION.cff) · [Source credits and licensing](NOTICE.md) · [Artwork](docs/assets/artwork.md)

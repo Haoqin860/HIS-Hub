@@ -1,6 +1,7 @@
 include README.zh-CN.md NOTICE.md CHANGELOG.md CONTRIBUTING.md CITATION.cff
-recursive-include docs *.md *.webp *.svg
+recursive-include docs *.md *.webp *.svg *.jpg
 recursive-include examples *.py
 recursive-include licenses *.txt
 recursive-include tests *.py
+recursive-include hishub/resources *.csv *.html *.css *.js *.svg
 include tools/render_catalog.py

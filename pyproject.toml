@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "his-hub"
-version = "0.2.0"
+version = "0.3.0"
 description = "A GUI benchmark for agents operating hospital information systems across 54 virtual hospitals"
 requires-python = ">=3.11"
 readme = "README.md"
@@ -27,7 +27,7 @@ Issues = "https://github.com/Haoqin860/HIS-Hub/issues"
 packages = ["hishub", "hishub.data", "hisgym"]
 
 [tool.setuptools.package-data]
-hishub = ["data/*"]
+hishub = ["data/*", "resources/*.csv", "resources/*.html", "resources/*.css", "resources/*.js", "resources/*.svg"]
 
 [tool.setuptools.data-files]
 "share/his-hub/licenses" = ["licenses/*.txt", "NOTICE.md"]
